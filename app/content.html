@@ -60,6 +60,18 @@ main{font-size:var(--fs,17px)}
 .bible-verses sup{color:var(--gold);font-weight:800;margin-right:6px}
 .bible-verses p.focus{background:var(--gold-soft);outline:2px solid var(--gold-bright)}
 .bible-hit{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:12px 14px;margin:6px 0;cursor:pointer;font-family:Georgia,serif;line-height:1.55}
+.bible-modes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.bible-modes span{font-size:13px;font-weight:800;color:var(--dim)}
+.bible-modes button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:44px}
+.bible-modes button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.bible-panel{border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;background:var(--surface)}
+.bible-panel h3{margin-top:0}
+.bible-reader textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;margin:6px 0 12px;box-sizing:border-box}
+.own-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.own-actions button,.own-file{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.own-actions button:first-child{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bible-verses p.own-heading{font-weight:700;color:var(--gold)}
+.own-add summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .filebtn{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}
 @media print{.toolbar,.appnav,#search,#count,.resume,.readbtn,#app-updates{display:none}}
 </style></head>
@@ -86,13 +98,14 @@ main{font-size:var(--fs,17px)}
 <input type="search" id="search" placeholder="Search lessons, topics, scriptures… (e.g. tithe, Moriah, John 10)" aria-label="Search this offline pack">
 <p class="dim" id="count"></p>
 <nav class="toc" id="contents" aria-label="Contents">
-<p class="kicker">Contents</p>
+<p class="kicker">Contents — start here</p>
 <ol>
-<li><a href="#bible"><strong>Complete Bible — King James Version, all 66 books (tap to read)</strong></a></li>
+<li><a href="#bible"><strong>Complete Bible — KJV · MSG · AMPC in order, all 66 books (tap to read)</strong></a></li>
 <li><a href="#app-updates">⬇ New &amp; added teachings — sync this app with the site</a></li>
 <li><a href="#my-study">★ My study — your progress, jottings, journal &amp; saved items from the site</a></li>
 
 
+</ol><p class="kicker" style="margin-top:14px">Read &amp; feed daily</p><ol>
 <li><a href="#word">Daily devotional &amp; quotes — 31 devotions, 110 quotes, 12 journeys, parables, confessions, 21-day challenge</a></li>
 <li><a href="#messages">Messages — 18 full messages, scriptures explained verse by verse</a></li>
 <li><a href="#doctrine">Sound Doctrine — 17 studies (Damina, Wommack &amp; Paul lenses) + 25 sourced quotes</a></li>
@@ -101,6 +114,7 @@ main{font-size:var(--fs,17px)}
 <li><a href="#paul">Apostle Paul — weekday feeding Mon–Fri (20 feedings), 12 teachings, 13 letters, his life</a></li>
 <li><a href="#exegesis">Exegesis — misunderstood scriptures opened properly (26 studies, Hebrew/Greek word studies &amp; grammar)</a></li>
 <li><a href="#deepen">Deepen — Psalms, Bible people, great prayers, names of God (42 studies)</a></li>
+</ol><p class="kicker" style="margin-top:14px">Study in depth</p><ol>
 <li><a href="#core">Core curriculum — 36 lessons</a></li>
 <li><a href="#soteria">Soteria Season 13 (2026) — all 28 parts</a></li>
 <li><a href="#wommack">Andrew Wommack — all 12 detailed lessons, books &amp; statements</a></li>
@@ -112,6 +126,7 @@ main{font-size:var(--fs,17px)}
 <li><a href="#year">1-year reading plan (52 weeks)</a></li>
 <li><a href="#about">About Dr Abel Damina</a></li>
 <li><a href="#teachers">Ten Teachers — Damina to Onayinka, doctrine comparison &amp; Bible passages</a></li>
+</ol><p class="kicker" style="margin-top:14px">Tools &amp; originals</p><ol>
 <li><a href="#watch">Watch the originals (links)</a></li>
 </ol>
 <p class="kicker" style="margin-top:14px">Core lessons</p><ol><li><a href="#lesson-1-1">1-1 · One Book, One Message: Christ</a></li><li><a href="#lesson-1-2">1-2 · Exegesis: Submitting Opinion to the Text</a></li><li><a href="#lesson-1-3">1-3 · Old and New: One Revelation, Two Covenants</a></li><li><a href="#lesson-2-1">2-1 · God in a Man: The Incarnation</a></li><li><a href="#lesson-2-2">2-2 · The True Nature of God: Father, Not Taskmaster</a></li><li><a href="#lesson-2-3">2-3 · Revelation Knowledge vs Sense Knowledge</a></li><li><a href="#lesson-3-1">3-1 · What Is Soteria? So Great Salvation</a></li><li><a href="#lesson-3-2">3-2 · Past, Present, Future: The Tenses of Salvation</a></li><li><a href="#lesson-3-3">3-3 · Eternal Life: Can Salvation Be Lost?</a></li><li><a href="#lesson-4-1">4-1 · The Legal and Vital Work of Salvation</a></li><li><a href="#lesson-4-2">4-2 · The Priesthood of Jesus &amp; The Communion Table</a></li><li><a href="#lesson-4-3">4-3 · Unveiling Christ in the Old Testament</a></li><li><a href="#lesson-5-1">5-1 · The New Creation: Old Things Passed Away</a></li><li><a href="#lesson-5-2">5-2 · In-Christ Realities &amp; The Higher Life</a></li><li><a href="#lesson-5-3">5-3 · Partakers of the Divine Nature</a></li><li><a href="#lesson-6-1">6-1 · Grace: The Struggle-Free Zone</a></li><li><a href="#lesson-6-2">6-2 · Righteousness by Faith, Not Self-Righteousness</a></li><li><a href="#lesson-6-3">6-3 · Overcoming Sin Consciousness &amp; Practical Holiness</a></li><li><a href="#lesson-7-1">7-1 · Understanding the Total Man</a></li><li><a href="#lesson-7-2">7-2 · Concerning Spirituals: Gifts of the Spirit</a></li><li><a href="#lesson-7-3">7-3 · Towards Spiritual Growth</a></li><li><a href="#lesson-8-1">8-1 · Prayer That Works: The Father Hears</a></li><li><a href="#lesson-8-2">8-2 · Praying in the Spirit: Building Up Your Faith</a></li><li><a href="#lesson-8-3">8-3 · Faith: Receiving What Grace Provided</a></li><li><a href="#lesson-9-1">9-1 · Healing the Sick: Removing Misconceptions</a></li><li><a href="#lesson-9-2">9-2 · Living in the Miraculous — Without Chasing Signs</a></li><li><a href="#lesson-9-3">9-3 · The Shield of Faith &amp; Breastplate of Righteousness</a></li><li><a href="#lesson-10-1">10-1 · The Tithe: What It Was, What It Was Not</a></li><li><a href="#lesson-10-2">10-2 · Giving Does Not Make You Rich: Wealth &amp; Work</a></li><li><a href="#lesson-10-3">10-3 · Against Transactional Gospel: Seeds, Altars &amp; Fear</a></li><li><a href="#lesson-11-1">11-1 · Curses: Myth and Truth</a></li><li><a href="#lesson-11-2">11-2 · Complete Bible Deliverance &amp; The Accuser Unmasked</a></li><li><a href="#lesson-11-3">11-3 · Covenant or Family? Abraham&#39;s Blessing</a></li><li><a href="#lesson-12-1">12-1 · The Church: God&#39;s Eternal Purpose</a></li><li><a href="#lesson-12-2">12-2 · Every Man a Minister; Office of the Pastor</a></li><li><a href="#lesson-12-3">12-3 · Family, Evangelism, Heaven &amp; The Last Days</a></li></ol>
@@ -119,11 +134,12 @@ main{font-size:var(--fs,17px)}
 <p class="kicker" style="margin-top:14px">Andrew Wommack</p><ol><li><a href="#lesson-aw-1">Lesson 1 · The True Nature of God: He Is Love, Not Your Problem</a></li><li><a href="#lesson-aw-2">Lesson 2 · Living in the Balance of Grace and Faith</a></li><li><a href="#lesson-aw-3">Lesson 3 · Spirit, Soul &amp; Body: Who You Already Are</a></li><li><a href="#lesson-aw-4">Lesson 4 · You&#39;ve Already Got It: Stop Chasing, Start Enforcing</a></li><li><a href="#lesson-aw-5">Lesson 5 · The Believer&#39;s Authority: Satan Is Defeated, You Are Deputised</a></li><li><a href="#lesson-aw-6">Lesson 6 · A Better Way to Pray: From Begging to Believing</a></li><li><a href="#lesson-aw-7">Lesson 7 · Hardness of Heart: Why Faith Seems Not to Work</a></li><li><a href="#lesson-aw-8">Lesson 8 · God Wants You Well: Healing in the Atonement</a></li><li><a href="#lesson-aw-9">Lesson 9 · God&#39;s Provision: Prosperity, Giving and Stewardship</a></li><li><a href="#lesson-aw-10">Lesson 10 · Effortless Change: The Word as Seed</a></li><li><a href="#lesson-aw-11">Lesson 11 · The Holy Spirit: Baptism, Tongues and Staying Full</a></li><li><a href="#lesson-aw-12">Lesson 12 · Don&#39;t Limit God: Finding and Fulfilling His Will</a></li></ol>
 </nav>
 
-<h2 id="bible">Complete Bible — King James Version</h2>
+<h2 id="bible">Complete Bible — KJV · MSG · AMPC, in order</h2>
 <div class="card bible-reader">
-<p><strong>Praise, the complete Bible is here</strong> — all 66 books from Genesis to Revelation, 31,102 verses, inside this app and working with no internet. Choose a <strong>book</strong>, tap a <strong>chapter number</strong>, and read. You can also search any phrase across the whole Bible.</p>
-<p class="dim">King James Version, public domain in the USA (Project Gutenberg eBook #30). The Message (MSG) and Amplified Classic Edition (AMPC) are copyrighted, so they cannot be embedded without a publisher licence — use the compare link under each chapter to read them on Bible Gateway (needs internet).</p>
+<p><strong>Praise, the complete Bible is here, in three translations in order</strong> — <strong>1. KJV</strong> complete (all 66 books, 31,102 verses, inside this app, no internet needed), then <strong>2. MSG</strong> (The Message), then <strong>3. AMPC</strong> (Amplified Classic) in their own panels under every chapter. Choose a <strong>book</strong>, tap a <strong>chapter number</strong>, and read them in order on this one screen. You can also search any phrase across the whole KJV.</p>
+<p class="dim">MSG and AMPC are copyrighted, so this app cannot supply their complete text without a publisher licence. Add your own copy once in each panel below — paste a chapter or upload a text file — and from then on it reads <strong>here in this app, offline, in order</strong>. No external site needed. Until a chapter is added, its panel keeps an authorised Bible Gateway link as a fallback.</p>
 
+<p><strong>Step 1 — Find your place.</strong> <span id="bible-continue"></span></p>
 <label for="bible-search">Search the whole Bible (KJV)</label>
 <input type="search" id="bible-search" placeholder="e.g. no condemnation, shepherd, grace and truth" aria-label="Search the whole King James Bible">
 <div id="bible-results" aria-live="polite"></div>
@@ -136,8 +152,28 @@ main{font-size:var(--fs,17px)}
 <strong id="bible-title" class="serif" style="font-size:24px">Genesis 1</strong>
 <button type="button" id="bible-next">Next chapter →</button>
 </div>
-<p><a id="bible-compare" href="https://www.biblegateway.com/passage/?search=Genesis%201&amp;version=KJV;MSG;AMPC" target="_blank" rel="noreferrer">Compare this chapter in KJV · MSG · AMPC (Bible Gateway)</a></p>
+<p><strong>Step 2 — Choose translations.</strong></p>
+<div class="bible-modes" role="group" aria-label="Choose which translations to show, in order KJV, MSG, AMPC">
+<span>Translations, in order:</span>
+<button type="button" data-mode="all" aria-pressed="true">All three — KJV · MSG · AMPC</button>
+<button type="button" data-mode="KJV" aria-pressed="false">1 · KJV</button>
+<button type="button" data-mode="MSG" aria-pressed="false">2 · MSG</button>
+<button type="button" data-mode="AMPC" aria-pressed="false">3 · AMPC</button>
+</div>
+<p><strong>Step 3 — Read in order: 1 KJV · 2 MSG · 3 AMPC.</strong></p>
+<section class="bible-panel" id="panel-kjv" aria-label="King James Version panel">
+<h3>1 · KJV — King James Version</h3>
+<p class="dim" id="kjv-ref">Genesis 1 · complete, in this app</p>
 <div class="bible-verses" id="bible-verses"></div>
+</section>
+<section class="bible-panel" id="panel-msg" aria-label="The Message panel">
+<h3>2 · MSG — The Message</h3>
+<div id="own-msg"></div>
+</section>
+<section class="bible-panel" id="panel-ampc" aria-label="Amplified Classic Edition panel">
+<h3>3 · AMPC — Amplified Bible, Classic Edition</h3>
+<div id="own-ampc"></div>
+</section>
 <div class="bible-nav">
 <button type="button" id="bible-prev2">← Previous chapter</button>
 <button type="button" id="bible-next2">Next chapter →</button>
@@ -155,19 +191,148 @@ main{font-size:var(--fs,17px)}
     flat.push({b:b,c:c,v:v,text:m[4]});
   });
   }
-  var book=0,chapter=1,focus=null;
+  var book=0,chapter=1,focus=null,mode='all';
+  try{
+    var savedPlace=JSON.parse(localStorage.getItem('damina-bible-place-v1')||'null');
+    if(savedPlace&&savedPlace.book>=0&&savedPlace.book<BOOKS.length){
+      book=savedPlace.book;
+      chapter=Math.min(Math.max(1,savedPlace.chapter||1),BOOKS[book][1]);
+      if(['all','KJV','MSG','AMPC'].indexOf(savedPlace.mode)>=0)mode=savedPlace.mode;
+    }
+  }catch(e){}
   var bookSel=document.getElementById('bible-book'),chBox=document.getElementById('bible-chapters'),
       versesEl=document.getElementById('bible-verses'),titleEl=document.getElementById('bible-title'),
-      labelEl=document.getElementById('bible-chapter-label'),compareEl=document.getElementById('bible-compare'),
+      labelEl=document.getElementById('bible-chapter-label'),kjvRefEl=document.getElementById('kjv-ref'),
       searchEl=document.getElementById('bible-search'),resultsEl=document.getElementById('bible-results');
-  function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function escHtml(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  // Praise's own MSG/AMPC copy, kept on this device (same storage keys as
+  // the website reader). Copyrighted text is never supplied by the app;
+  // what he adds himself then reads here offline, in order.
+  var OWN={
+    MSG:{name:'The Message',after:'KJV',credit:'Scripture quotations marked MSG are taken from The Message, copyright \u00a9 1993, 2002, 2018 by Eugene H. Peterson. Used by permission of NavPress. All rights reserved. Represented by Tyndale House Publishers.',store:{}},
+    AMPC:{name:'Amplified Bible, Classic Edition',after:'MSG',credit:'Scripture quotations taken from the Amplified\u00ae Bible Classic (AMPC), Copyright \u00a9 1954, 1958, 1962, 1964, 1965, 1987 by The Lockman Foundation. Used by permission. www.Lockman.org',store:{}}
+  };
+  function ownKey(code){return 'damina-own-translation-'+code.toLowerCase()+'-v1';}
+  ['MSG','AMPC'].forEach(function(code){
+    try{var raw=localStorage.getItem(ownKey(code)); if(raw)OWN[code].store=JSON.parse(raw)||{};}catch(e){OWN[code].store={};}
+  });
+  function persistOwn(code){
+    try{localStorage.setItem(ownKey(code),JSON.stringify(OWN[code].store));return '';}
+    catch(e){return 'This device could not keep that much '+code+' text at once. Add it chapter by chapter instead \u2014 each chapter is small and stays saved.';}
+  }
+  function parseChapterText(raw){
+    var out=[];
+    raw.split(/\r?\n/).forEach(function(line){
+      var t=line.trim(); if(!t)return;
+      var m=/^(\d{1,3}(?:\s*[-\u2013]\s*\d{1,3})?)[.)]?\s+(.*)$/.exec(t);
+      if(m&&m[2].length>1){out.push({label:m[1].replace(/\s+/g,''),text:m[2]});}
+      else if(out.length&&out[out.length-1].label){out[out.length-1].text+=' '+t;}
+      else{out.push({label:'',text:t});}
+    });
+    return out;
+  }
+  function parseWholeText(raw){
+    var store={},count=0,byName={};
+    BOOKS.forEach(function(b,i){byName[b[0].toLowerCase()]=i;});
+    raw.split(/\r?\n/).forEach(function(line){
+      var t=line.trim(); if(!t)return;
+      var m=/^(\d{1,2}):(\d{1,3}):(\d{1,3})\s+(.*)$/.exec(t);
+      if(m){
+        var b=parseInt(m[1],10)-1; if(b<0||b>=BOOKS.length)return;
+        var key=b+':'+parseInt(m[2],10);
+        (store[key]=store[key]||[]).push({label:String(parseInt(m[3],10)),text:m[4]});count++;return;
+      }
+      m=/^(.+?)\s+(\d{1,3}):(\d{1,3})\s+(.*)$/.exec(t);
+      if(m&&byName[m[1].trim().toLowerCase()]!=null){
+        var b2=byName[m[1].trim().toLowerCase()],key2=b2+':'+parseInt(m[2],10);
+        (store[key2]=store[key2]||[]).push({label:String(parseInt(m[3],10)),text:m[4]});count++;
+      }
+    });
+    return count>=20?store:null;
+  }
+  function saveOwnText(code,raw,msgEl){
+    var name=BOOKS[book][0],whole=parseWholeText(raw),err='';
+    if(whole){
+      Object.keys(whole).forEach(function(k){OWN[code].store[k]=whole[k];});
+      err=persistOwn(code);
+      if(!err)msgEl.textContent=code+' saved in this app \u2014 '+Object.keys(whole).length.toLocaleString()+' chapters now read here offline, in order.';
+    }else{
+      var verses=parseChapterText(raw);
+      if(!verses.length){msgEl.textContent='No text was found to save. Paste the chapter, then tap Save.';return;}
+      OWN[code].store[book+':'+chapter]=verses;
+      err=persistOwn(code);
+      if(!err)msgEl.textContent=name+' '+chapter+' ('+code+') saved in this app \u2014 it now reads here offline, in order.';
+    }
+    if(err){msgEl.textContent=err;return;}
+    renderOwn(code);
+    var m2=document.getElementById('own-'+code.toLowerCase()+'-msg');
+    if(m2)m2.textContent=msgEl.textContent;
+  }
+  function renderOwn(code){
+    var meta=OWN[code],name=BOOKS[book][0],key=book+':'+chapter;
+    var verses=meta.store[key],saved=Object.keys(meta.store).length;
+    var el=document.getElementById('own-'+code.toLowerCase());
+    var html='<p class="dim">'+escHtml(name)+' '+chapter+(saved?' \u00b7 '+saved.toLocaleString()+' chapter'+(saved===1?'':'s')+' saved in this app':'')+'</p>';
+    if(verses&&verses.length){
+      html+='<div class="bible-verses">'+verses.map(function(x){
+        return '<p'+(x.label?'':' class="own-heading"')+'>'+(x.label?'<sup>'+escHtml(x.label)+'</sup>':'')+escHtml(x.text)+'</p>';
+      }).join('')+'</div><p class="dim">'+escHtml(meta.credit)+'</p>';
+    }else{
+      html+='<p>'+code+' is copyrighted, so this app cannot supply its complete text without a publisher licence. Add your own copy of <strong>'+escHtml(name)+' '+chapter+'</strong> once below \u2014 paste it or upload a text file \u2014 and from then on it reads <strong>here in this app, offline, in order after the '+meta.after+'</strong>. No external site needed.</p>';
+    }
+    html+='<label for="own-'+code.toLowerCase()+'-text">Add your '+code+' copy \u2014 '+escHtml(name)+' '+chapter+'</label>'
+      +'<textarea id="own-'+code.toLowerCase()+'-text" rows="6" aria-label="Paste your '+code+' text of '+escHtml(name)+' chapter '+chapter+'" placeholder="Paste the '+code+' text here, one verse per line if you can. Plain paragraphs also work."></textarea>'
+      +'<div class="own-actions"><button type="button" id="own-'+code.toLowerCase()+'-save">Save '+code+' in this app</button>'
+      +'<label class="own-file">Upload '+code+' text file (.txt)<input type="file" id="own-'+code.toLowerCase()+'-file" accept=".txt,text/plain" aria-label="Upload your '+code+' text file" hidden></label>';
+    if(verses&&verses.length){
+      html+='<button type="button" id="own-'+code.toLowerCase()+'-remove">Remove this chapter</button>';
+      if(saved>1)html+='<button type="button" id="own-'+code.toLowerCase()+'-clear">Remove all '+code+'</button>';
+    }
+    html+='</div><p class="dim">A whole-translation .txt file also works (one verse per line, or \u201cGenesis 1:1 \u2026\u201d lines) \u2014 every chapter in it is saved at once. Your copy is kept only on this device.'
+      +(verses&&verses.length?'':' Until a chapter is added, authorised online fallback: <a href="https://www.biblegateway.com/passage/?search='+encodeURIComponent(name+' '+chapter)+'&amp;version='+code+'" target="_blank" rel="noreferrer">'+escHtml(name)+' '+chapter+' in '+code+' on Bible Gateway</a>.')
+      +'</p></details><p id="own-'+code.toLowerCase()+'-msg" role="status"></p>';
+    el.innerHTML=html;
+    var msgEl=document.getElementById('own-'+code.toLowerCase()+'-msg');
+    document.getElementById('own-'+code.toLowerCase()+'-save').addEventListener('click',function(){
+      var raw=document.getElementById('own-'+code.toLowerCase()+'-text').value;
+      if(!raw.trim()){msgEl.textContent='Paste the '+code+' text of '+name+' '+chapter+' first, then tap Save.';return;}
+      saveOwnText(code,raw,msgEl);
+    });
+    document.getElementById('own-'+code.toLowerCase()+'-file').addEventListener('change',function(ev){
+      var file=ev.target.files&&ev.target.files[0]; if(!file)return;
+      var reader=new FileReader();
+      reader.onload=function(){saveOwnText(code,String(reader.result||''),msgEl);};
+      reader.onerror=function(){msgEl.textContent='That file could not be read. Use a plain text (.txt) file, or paste the chapter instead.';};
+      reader.readAsText(file);
+    });
+    var removeBtn=document.getElementById('own-'+code.toLowerCase()+'-remove');
+    if(removeBtn)removeBtn.addEventListener('click',function(){
+      delete OWN[code].store[key];persistOwn(code);renderOwn(code);
+      document.getElementById('own-'+code.toLowerCase()+'-msg').textContent=name+' '+chapter+' ('+code+') removed from this app.';
+    });
+    var clearBtn=document.getElementById('own-'+code.toLowerCase()+'-clear');
+    if(clearBtn)clearBtn.addEventListener('click',function(){
+      OWN[code].store={};persistOwn(code);renderOwn(code);
+      document.getElementById('own-'+code.toLowerCase()+'-msg').textContent='All saved '+code+' chapters removed from this app.';
+    });
+  }
+  function applyMode(){
+    [['KJV','panel-kjv'],['MSG','panel-msg'],['AMPC','panel-ampc']].forEach(function(pair){
+      document.getElementById(pair[1]).style.display=(mode==='all'||mode===pair[0])?'':'none';
+    });
+    document.querySelectorAll('.bible-modes button').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.getAttribute('data-mode')===mode?'true':'false');
+    });
+  }
+  document.querySelectorAll('.bible-modes button').forEach(function(btn){
+    btn.addEventListener('click',function(){mode=btn.getAttribute('data-mode');applyMode();});
+  });
   function render(){
     var name=BOOKS[book][0],count=BOOKS[book][1];
     bookSel.value=String(book);
     labelEl.textContent=name+' — chapter';
     titleEl.textContent=name+' '+chapter;
-    compareEl.href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(name+' '+chapter)+'&version=KJV;MSG;AMPC';
-    compareEl.textContent='Compare '+name+' '+chapter+' in KJV \u00b7 MSG \u00b7 AMPC (Bible Gateway)';
+    kjvRefEl.textContent=name+' '+chapter+' \u00b7 complete, in this app';
     var html='';
     for(var c=1;c<=count;c++){
       html+='<button type="button" data-chapter="'+c+'" aria-label="Read '+escHtml(name)+' chapter '+c+'"'+(c===chapter?' aria-current="page"':'')+'>'+c+'</button>';
@@ -179,7 +344,10 @@ main{font-size:var(--fs,17px)}
     var verses=chapters[book+':'+chapter]||[];
     versesEl.innerHTML=verses.map(function(x){
       return '<p'+(focus===x.v?' class="focus" id="bible-focus"':'')+'><sup>'+x.v+'</sup>'+escHtml(x.text)+'</p>';
-    }).join('')||'<p>This chapter could not be found in the embedded text.</p>';
+    }).join('')||'<p>Opening the complete KJV\u2026</p>';
+    renderOwn('MSG');
+    renderOwn('AMPC');
+    applyMode();
     var atStart=(book===0&&chapter===1),atEnd=(book===BOOKS.length-1&&chapter===count);
     ['bible-prev','bible-prev2'].forEach(function(id){document.getElementById(id).disabled=atStart;});
     ['bible-next','bible-next2'].forEach(function(id){document.getElementById(id).disabled=atEnd;});
@@ -215,17 +383,17 @@ main{font-size:var(--fs,17px)}
       });
     });
   });
-  document.getElementById('bible-verses').innerHTML='<p>Opening the complete Bible…</p>';
+  render();
   (function(){
-    var b64=(document.getElementById('kjv-data').textContent||'').replace(/s+/g,'');
+    var b64=(document.getElementById('kjv-data').textContent||'').replace(/\s+/g,'');
     try{
       var bin=atob(b64),bytes=new Uint8Array(bin.length);
       for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
       var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
       new Response(stream).text().then(function(raw){parseKjv(raw);render();})
-        .catch(function(){document.getElementById('bible-verses').innerHTML='<p>The Bible text could not open on this device. Update Android System WebView / Chrome, then reopen the app.</p>';});
+        .catch(function(){versesEl.innerHTML='<p>The KJV text could not open on this device. Update Android System WebView / Chrome, then reopen the app. Your saved MSG/AMPC chapters below still work.</p>';});
     }catch(e){
-      document.getElementById('bible-verses').innerHTML='<p>The Bible text could not open on this device. Update Android System WebView / Chrome, then reopen the app.</p>';
+      versesEl.innerHTML='<p>The KJV text could not open on this device. Update Android System WebView / Chrome, then reopen the app. Your saved MSG/AMPC chapters below still work.</p>';
     }
   })();
 })();
@@ -7297,7 +7465,7 @@ main{font-size:var(--fs,17px)}
   <div class="key"><p class="kicker">Confess it aloud</p><p class="serif big">“I abide in Christ the Vine and He abides in me. I bear much fruit, my prayers are answered, and my joy is full.”</p></div>
   <p><strong>Reflect &amp; jot:</strong> What is disconnecting you from the Vine — hurry, distraction, unconfessed sin, isolation — and what is today&#39;s reconnection step?</p></div>
 <h2 id="teachers">Ten Teachers — Theological Research Library</h2>
-  <p class="dim">Damina, Wommack, Kenyon, Hagin, Spurgeon, Prince, Farley, Bob George, Watchman Nee and Onayinka Olusegun: profiles, positions paraphrased for study, books with rights notes, detailed study lessons for every teacher, 25 doctrines compared side by side, and 24 Bible study passages (KJV). The complete King James Version (66 books, 31,102 verses) is embedded in the app Bible reader with a downloadable text file; MSG and AMPC are copyrighted and open through authorised Bible Gateway comparison links (internet needed). This pack works fully offline.</p>
+  <p class="dim">Damina, Wommack, Kenyon, Hagin, Spurgeon, Prince, Farley, Bob George, Watchman Nee and Onayinka Olusegun: profiles, positions paraphrased for study, books with rights notes, detailed study lessons for every teacher, 25 doctrines compared side by side, and 24 Bible study passages (KJV). The complete King James Version (66 books, 31,102 verses) is embedded in the app Bible reader, with MSG then AMPC panels in order under every chapter: MSG/AMPC are copyrighted, so your own copy, added once in the app, is kept on your device and then reads there offline. This pack works fully offline.</p>
   <article class="lesson" data-search="dr abel damina finished work eternal security new creation identity christocentric exegesis grace without mixture">
   <p class="kicker">Contemporary Nigeria · Christocentric / finished-work teaching · Living teacher</p><h3>Dr Abel Damina</h3>
   <p><em>The Bible is Christocentric, theology is Christology, the mission is soteriology.</em></p><p>Dr Abel Damina is the founder and senior pastor of PowerCity International, 98 Nwaniba Road, Uyo, Akwa Ibom State, Nigeria, and president of Abel Damina Ministries International. His weekly teaching reaches a large online audience through the ministry&#39;s YouTube channel and the Righteous Invasion of Truth broadcast.</p>
@@ -7834,127 +8002,127 @@ main{font-size:var(--fs,17px)}
   <p><strong>Agree:</strong> God reigns; evil is not ultimate; prayer matters.</p><p><strong>Differ:</strong> Determinism and election (Spurgeon) versus delegated-authority and response emphasis (faith teachers); theodicy conclusions differ.</p>
   <p><strong>Alternatives:</strong> Open theism; fatalism; dualism.</p>
   <p><strong>Further reading:</strong> Romans 8-9 · Daniel 4</p></article>
-  <h3 style="margin-top:34px">Bible study passages (King James Version) — compare MSG and AMPC</h3>
-  <p class="dim">KJV is quoted in full (public domain in the USA) and the complete KJV is embedded in the app. The Message (MSG) and Amplified Classic Edition (AMPC) are copyrighted and are not reproduced here; each passage links to the authorised side-by-side comparison on Bible Gateway (internet needed).</p><div class="card" data-search="genesis 1:1 creation bible kjv">
+  <h3 style="margin-top:34px">Bible study passages (King James Version) — then MSG, then AMPC in the Bible reader</h3>
+  <p class="dim">KJV is quoted in full (public domain in the USA) and the complete KJV is embedded in the app Bible reader, with MSG then AMPC panels in order under every chapter. The Message (MSG) and Amplified Classic Edition (AMPC) are copyrighted and are not supplied here; your own copy, added once in the app, reads there offline. The link under each passage is only an authorised online fallback.</p><div class="card" data-search="genesis 1:1 creation bible kjv">
   <p class="kicker">Genesis 1:1 · Creation · King James Version</p>
   <blockquote>“In the beginning God created the heaven and the earth.”</blockquote><p>The Bible opens with God as Creator; everything else is read from here.</p>
   <p><strong>Cross-references:</strong> John 1:1-3 · Colossians 1:16 · Hebrews 11:3</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Genesis%201%3A1&amp;version=KJV;MSG;AMPC">Compare Genesis 1:1 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Genesis%201%3A1&amp;version=KJV;MSG;AMPC">Authorised online fallback: Genesis 1:1 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="psalm 23:1-3 comfort bible kjv">
   <p class="kicker">Psalm 23:1-3 · Comfort · King James Version</p>
   <blockquote>“The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name&#39;s sake.”</blockquote><p>David&#39;s shepherd psalm; Jesus takes the title to Himself.</p>
   <p><strong>Cross-references:</strong> John 10:11 · Isaiah 40:11 · Revelation 7:17</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Psalm%2023%3A1-3&amp;version=KJV;MSG;AMPC">Compare Psalm 23:1-3 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Psalm%2023%3A1-3&amp;version=KJV;MSG;AMPC">Authorised online fallback: Psalm 23:1-3 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="isaiah 53:4-5 atonement · healing bible kjv">
   <p class="kicker">Isaiah 53:4-5 · Atonement · healing · King James Version</p>
   <blockquote>“Surely he hath borne our griefs, and carried our sorrows: yet we did esteem him stricken, smitten of God, and afflicted. But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.”</blockquote><p>The suffering Servant; read by Matthew and Peter of Christ&#39;s bearing of sin and sickness.</p>
   <p><strong>Cross-references:</strong> Matthew 8:17 · 1 Peter 2:24 · Romans 4:25</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Isaiah%2053%3A4-5&amp;version=KJV;MSG;AMPC">Compare Isaiah 53:4-5 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Isaiah%2053%3A4-5&amp;version=KJV;MSG;AMPC">Authorised online fallback: Isaiah 53:4-5 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="john 1:1,14 christology bible kjv">
   <p class="kicker">John 1:1,14 · Christology · King James Version</p>
   <blockquote>“In the beginning was the Word, and the Word was with God, and the Word was God. And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.”</blockquote><p>True God and true man in one person.</p>
   <p><strong>Cross-references:</strong> Genesis 1:1 · Colossians 1:15-17 · Hebrews 1:1-3</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=John%201%3A1%2C14&amp;version=KJV;MSG;AMPC">Compare John 1:1,14 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=John%201%3A1%2C14&amp;version=KJV;MSG;AMPC">Authorised online fallback: John 1:1,14 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="john 3:16 salvation bible kjv">
   <p class="kicker">John 3:16 · Salvation · King James Version</p>
   <blockquote>“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”</blockquote><p>The gospel in one verse: love, gift, faith, eternal life.</p>
   <p><strong>Cross-references:</strong> Romans 5:8 · 1 John 4:9-10 · John 3:36</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=John%203%3A16&amp;version=KJV;MSG;AMPC">Compare John 3:16 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=John%203%3A16&amp;version=KJV;MSG;AMPC">Authorised online fallback: John 3:16 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="john 5:24 assurance bible kjv">
   <p class="kicker">John 5:24 · Assurance · King James Version</p>
   <blockquote>“Verily, verily, I say unto you, He that heareth my word, and believeth on him that sent me, hath everlasting life, and shall not come into condemnation; but is passed from death unto life.”</blockquote><p>Present possession: hath, is passed.</p>
   <p><strong>Cross-references:</strong> John 10:27-29 · Romans 8:1 · 1 John 5:11-13</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=John%205%3A24&amp;version=KJV;MSG;AMPC">Compare John 5:24 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=John%205%3A24&amp;version=KJV;MSG;AMPC">Authorised online fallback: John 5:24 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="john 10:27-28 security bible kjv">
   <p class="kicker">John 10:27-28 · Security · King James Version</p>
   <blockquote>“My sheep hear my voice, and I know them, and they follow me: And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of my hand.”</blockquote><p>The Shepherd&#39;s grip, not the sheep&#39;s.</p>
   <p><strong>Cross-references:</strong> John 6:37 · Romans 8:38-39 · 1 Peter 1:5</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=John%2010%3A27-28&amp;version=KJV;MSG;AMPC">Compare John 10:27-28 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=John%2010%3A27-28&amp;version=KJV;MSG;AMPC">Authorised online fallback: John 10:27-28 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="romans 3:24-26 justification bible kjv">
   <p class="kicker">Romans 3:24-26 · Justification · King James Version</p>
   <blockquote>“Being justified freely by his grace through the redemption that is in Christ Jesus: Whom God hath set forth to be a propitiation through faith in his blood, to declare his righteousness for the remission of sins that are past, through the forbearance of God; To declare, I say, at this time his righteousness: that he might be just, and the justifier of him which believeth in Jesus.”</blockquote><p>Just and justifier: the cross satisfies justice and grants righteousness.</p>
   <p><strong>Cross-references:</strong> Romans 5:1 · Galatians 2:16 · 2 Corinthians 5:21</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Romans%203%3A24-26&amp;version=KJV;MSG;AMPC">Compare Romans 3:24-26 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Romans%203%3A24-26&amp;version=KJV;MSG;AMPC">Authorised online fallback: Romans 3:24-26 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="romans 8:1 no condemnation bible kjv">
   <p class="kicker">Romans 8:1 · No condemnation · King James Version</p>
   <blockquote>“There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit.”</blockquote><p>The verdict over every believer in Christ.</p>
   <p><strong>Cross-references:</strong> John 5:24 · Romans 8:33-34 · Galatians 5:16</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Romans%208%3A1&amp;version=KJV;MSG;AMPC">Compare Romans 8:1 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Romans%208%3A1&amp;version=KJV;MSG;AMPC">Authorised online fallback: Romans 8:1 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="romans 8:28 providence bible kjv">
   <p class="kicker">Romans 8:28 · Providence · King James Version</p>
   <blockquote>“And we know that all things work together for good to them that love God, to them who are the called according to his purpose.”</blockquote><p>Not all things are good; God works them together for good.</p>
   <p><strong>Cross-references:</strong> Genesis 50:20 · Ephesians 1:11 · Romans 8:18</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Romans%208%3A28&amp;version=KJV;MSG;AMPC">Compare Romans 8:28 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Romans%208%3A28&amp;version=KJV;MSG;AMPC">Authorised online fallback: Romans 8:28 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="galatians 2:20 identification bible kjv">
   <p class="kicker">Galatians 2:20 · Identification · King James Version</p>
   <blockquote>“I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me: and the life which I now live in the flesh I live by the faith of the Son of God, who loved me, and gave himself for me.”</blockquote><p>Kenyon&#39;s identification text; union with Christ in death and life.</p>
   <p><strong>Cross-references:</strong> Romans 6:6-11 · Colossians 3:3 · 2 Corinthians 5:17</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Galatians%202%3A20&amp;version=KJV;MSG;AMPC">Compare Galatians 2:20 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Galatians%202%3A20&amp;version=KJV;MSG;AMPC">Authorised online fallback: Galatians 2:20 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="galatians 3:13-14 redemption bible kjv">
   <p class="kicker">Galatians 3:13-14 · Redemption · King James Version</p>
   <blockquote>“Christ hath redeemed us from the curse of the law, being made a curse for us: for it is written, Cursed is every one that hangeth on a tree: That the blessing of Abraham might come on the Gentiles through Jesus Christ; that we might receive the promise of the Spirit through faith.”</blockquote><p>Curse borne; blessing and the Spirit received.</p>
   <p><strong>Cross-references:</strong> Deuteronomy 21:23 · 2 Corinthians 5:21 · Genesis 12:3</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Galatians%203%3A13-14&amp;version=KJV;MSG;AMPC">Compare Galatians 3:13-14 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Galatians%203%3A13-14&amp;version=KJV;MSG;AMPC">Authorised online fallback: Galatians 3:13-14 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="ephesians 1:3 inheritance bible kjv">
   <p class="kicker">Ephesians 1:3 · Inheritance · King James Version</p>
   <blockquote>“Blessed be the God and Father of our Lord Jesus Christ, who hath blessed us with all spiritual blessings in heavenly places in Christ.”</blockquote><p>Past tense: hath blessed, with all blessings.</p>
   <p><strong>Cross-references:</strong> 2 Peter 1:3 · Colossians 2:10 · Romans 8:32</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A3&amp;version=KJV;MSG;AMPC">Compare Ephesians 1:3 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Ephesians%201%3A3&amp;version=KJV;MSG;AMPC">Authorised online fallback: Ephesians 1:3 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="ephesians 2:8-9 grace and faith bible kjv">
   <p class="kicker">Ephesians 2:8-9 · Grace and faith · King James Version</p>
   <blockquote>“For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.”</blockquote><p>Grace provides, faith receives, works follow.</p>
   <p><strong>Cross-references:</strong> Titus 3:5 · Romans 4:16 · Ephesians 2:10</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Ephesians%202%3A8-9&amp;version=KJV;MSG;AMPC">Compare Ephesians 2:8-9 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Ephesians%202%3A8-9&amp;version=KJV;MSG;AMPC">Authorised online fallback: Ephesians 2:8-9 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="philippians 4:13 contentment bible kjv">
   <p class="kicker">Philippians 4:13 · Contentment · King James Version</p>
   <blockquote>“I can do all things through Christ which strengtheneth me.”</blockquote><p>In context: contentment in plenty and in need.</p>
   <p><strong>Cross-references:</strong> Philippians 4:11-12 · 2 Corinthians 12:9 · Isaiah 40:31</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Philippians%204%3A13&amp;version=KJV;MSG;AMPC">Compare Philippians 4:13 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Philippians%204%3A13&amp;version=KJV;MSG;AMPC">Authorised online fallback: Philippians 4:13 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="hebrews 10:14 finished work bible kjv">
   <p class="kicker">Hebrews 10:14 · Finished work · King James Version</p>
   <blockquote>“For by one offering he hath perfected for ever them that are sanctified.”</blockquote><p>One offering, perfected for ever.</p>
   <p><strong>Cross-references:</strong> Hebrews 10:10-12 · John 19:30 · Colossians 2:10</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Hebrews%2010%3A14&amp;version=KJV;MSG;AMPC">Compare Hebrews 10:14 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Hebrews%2010%3A14&amp;version=KJV;MSG;AMPC">Authorised online fallback: Hebrews 10:14 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="hebrews 11:1 faith bible kjv">
   <p class="kicker">Hebrews 11:1 · Faith · King James Version</p>
   <blockquote>“Now faith is the substance of things hoped for, the evidence of things not seen.”</blockquote><p>Faith treats God&#39;s promise as present substance.</p>
   <p><strong>Cross-references:</strong> 2 Corinthians 5:7 · Romans 10:17 · Mark 11:24</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Hebrews%2011%3A1&amp;version=KJV;MSG;AMPC">Compare Hebrews 11:1 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Hebrews%2011%3A1&amp;version=KJV;MSG;AMPC">Authorised online fallback: Hebrews 11:1 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="james 4:7 authority bible kjv">
   <p class="kicker">James 4:7 · Authority · King James Version</p>
   <blockquote>“Submit yourselves therefore to God. Resist the devil, and he will flee from you.”</blockquote><p>Submission first, then resistance — in that order.</p>
   <p><strong>Cross-references:</strong> 1 Peter 5:8-9 · Ephesians 6:11 · Luke 10:19</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=James%204%3A7&amp;version=KJV;MSG;AMPC">Compare James 4:7 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=James%204%3A7&amp;version=KJV;MSG;AMPC">Authorised online fallback: James 4:7 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="1 peter 2:24 healing · righteousness bible kjv">
   <p class="kicker">1 Peter 2:24 · Healing · righteousness · King James Version</p>
   <blockquote>“Who his own self bare our sins in his own body on the tree, that we, being dead to sins, should live unto righteousness: by whose stripes ye were healed.”</blockquote><p>Dead to sins, alive to righteousness, healed by His stripes.</p>
   <p><strong>Cross-references:</strong> Isaiah 53:5 · Romans 6:11 · Matthew 8:17</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=1%20Peter%202%3A24&amp;version=KJV;MSG;AMPC">Compare 1 Peter 2:24 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=1%20Peter%202%3A24&amp;version=KJV;MSG;AMPC">Authorised online fallback: 1 Peter 2:24 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="1 john 5:14-15 prayer bible kjv">
   <p class="kicker">1 John 5:14-15 · Prayer · King James Version</p>
   <blockquote>“And this is the confidence that we have in him, that, if we ask any thing according to his will, he heareth us: And if we know that he hear us, whatsoever we ask, we know that we have the petitions that we desired of him.”</blockquote><p>Confidence rests on His will and His hearing.</p>
   <p><strong>Cross-references:</strong> John 14:13-14 · Mark 11:24 · James 1:6</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=1%20John%205%3A14-15&amp;version=KJV;MSG;AMPC">Compare 1 John 5:14-15 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=1%20John%205%3A14-15&amp;version=KJV;MSG;AMPC">Authorised online fallback: 1 John 5:14-15 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="psalm 119:105 scripture bible kjv">
   <p class="kicker">Psalm 119:105 · Scripture · King James Version</p>
   <blockquote>“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote><p>Guidance for the next step and the whole road.</p>
   <p><strong>Cross-references:</strong> Proverbs 6:23 · 2 Peter 1:19 · John 8:12</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Psalm%20119%3A105&amp;version=KJV;MSG;AMPC">Compare Psalm 119:105 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Psalm%20119%3A105&amp;version=KJV;MSG;AMPC">Authorised online fallback: Psalm 119:105 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="isaiah 40:31 strength bible kjv">
   <p class="kicker">Isaiah 40:31 · Strength · King James Version</p>
   <blockquote>“But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.”</blockquote><p>Waiting on God renews, not drains.</p>
   <p><strong>Cross-references:</strong> Psalm 27:14 · Galatians 6:9 · 2 Corinthians 4:16</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Isaiah%2040%3A31&amp;version=KJV;MSG;AMPC">Compare Isaiah 40:31 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Isaiah%2040%3A31&amp;version=KJV;MSG;AMPC">Authorised online fallback: Isaiah 40:31 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="jeremiah 29:11 hope bible kjv">
   <p class="kicker">Jeremiah 29:11 · Hope · King James Version</p>
   <blockquote>“For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.”</blockquote><p>Spoken to exiles: God&#39;s plans outlast captivity.</p>
   <p><strong>Cross-references:</strong> Romans 8:28 · Psalm 33:11 · Lamentations 3:22-23</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2029%3A11&amp;version=KJV;MSG;AMPC">Compare Jeremiah 29:11 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Jeremiah%2029%3A11&amp;version=KJV;MSG;AMPC">Authorised online fallback: Jeremiah 29:11 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <div class="card" data-search="revelation 21:4 new creation bible kjv">
   <p class="kicker">Revelation 21:4 · New creation · King James Version</p>
   <blockquote>“And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.”</blockquote><p>The end of the story: God with His people, pain abolished.</p>
   <p><strong>Cross-references:</strong> Isaiah 25:8 · 1 Corinthians 15:54 · Revelation 22:3</p>
-  <p><a href="https://www.biblegateway.com/passage/?search=Revelation%2021%3A4&amp;version=KJV;MSG;AMPC">Compare Revelation 21:4 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
+  <p><a href="https://www.biblegateway.com/passage/?search=Revelation%2021%3A4&amp;version=KJV;MSG;AMPC">Authorised online fallback: Revelation 21:4 in KJV · MSG · AMPC (Bible Gateway)</a></p></div>
 <h2 id="core">Core curriculum</h2>
 <h3 style="margin-top:34px"><span style="color:var(--gold)">01</span> Reading the Bible Christocentrically</h3>
 <p class="kicker">Exegesis method</p><p class="dim">Damina&#39;s foundation: the Bible has one message, one character, one emphasis — Christ and salvation. Every later module depends on this lens.</p>
